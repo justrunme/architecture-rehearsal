@@ -63,7 +63,15 @@ func (a *Authorizer) Allow(p authn.Principal, action Action, res Resource) bool 
 }
 
 // CanAccessObject is a strict check after loading an object by ID.
+// Unlabeled objects (empty res.Org) are denied unless the principal is
+// platform-admin and REHEARSAL_CROSS_TENANT_ADMIN=1. Allow() still permits
+// empty res.Org for create paths where the resource org is set from the principal.
 func (a *Authorizer) CanAccessObject(p authn.Principal, action Action, res Resource) bool {
+	if res.Org == "" {
+		if !(isAdmin(p) && osCrossTenantAdmin()) {
+			return false
+		}
+	}
 	return a.Allow(p, action, res)
 }
 
@@ -86,7 +94,8 @@ func (a *Authorizer) sameTenant(p authn.Principal, res Resource) bool {
 	if p.Org == "" {
 		return false // unscoped principal denied
 	}
-	// Object without org label: deny (force labeling)
+	// Empty res.Org is allowed only on create/list paths via Allow();
+	// CanAccessObject rejects unlabeled loaded objects separately.
 	if res.Org == "" {
 		// create paths may use principal org as resource
 		return true // allow create when resource org will be set from principal
