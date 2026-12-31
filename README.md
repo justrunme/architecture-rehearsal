@@ -9,6 +9,12 @@ Know what breaks before you deploy — and prove whether you were right.
 [![Case study](https://img.shields.io/badge/case-justrunme.com-111111)](https://justrunme.com/cases/architecture-rehearsal/)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/justrunme/architecture-rehearsal/badge)](https://securityscorecards.dev/viewer/?uri=github.com/justrunme/architecture-rehearsal)
 
+A routine Kubernetes change adds `maxUnavailable: 100%` and `maxSurge: 0`. kubeconform, kube-linter, conftest, kyverno and a server-side dry-run all accept it. Applied for real, it takes the service to 0 ready pods for about 12 seconds. `rehearsal argo-impact` blocks it before the apply.
+
+![Terminal recording: five standard checks pass, rehearsal blocks the change, and applying it anyway leaves 0 of 3 pods ready for 11.9 seconds](docs/assets/rollout-demo.svg)
+
+Drawn from a [recorded run](demo/transcript.txt) on a kind cluster (rehearsal 1.8.2, October 2026). The outage plays at recorded speed. [Run it yourself](demo/README.md) or [change the settings in your browser](https://justrunme.com/cases/architecture-rehearsal/#gate-demo).
+
 Evidence: [docs/EVIDENCE.md](docs/EVIDENCE.md)
 
 Case study: [Architecture Rehearsal](https://justrunme.com/cases/architecture-rehearsal/) · [Andrey Lesnikov](https://justrunme.com/)
