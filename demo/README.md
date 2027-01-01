@@ -27,6 +27,8 @@ A two-line Kubernetes change passes kubeconform, kube-linter, conftest, kyverno 
 | **rehearsal argo-impact --live** | **BLOCK (exit 3)**: `rollout can take available pods to 0; PodDisruptionBudgets do not protect against rollouts` |
 | real `kubectl apply` | availableReplicas dropped to 0, with about 11–12 s at 0 ready endpoints (reproduced on a fresh clone) |
 
+The recording in the main README is generated from `transcript.txt` by `render_cast.py`.
+
 The gate is read-only: the Deployment's resourceVersion and generation are the same before and after it runs. The outage length depends on image pull and probe timing.
 
 ## Run it
